@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Панель 8-канального HSL-микшера (все 8 кнопок цвета описаны в XML) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp">
+
+            <View
+                android:id="@+id/btnHslRed"
+                style="@style/Widget.Rawloom.HslDot"
+                android:background="@drawable/bg_hsl_red"
+                android:contentDescription="@string/hsl_red" />
+
+            <View
+                android:id="@+id/btnHslOrange"
+                style="@style/Widget.Rawloom.HslDot"
+                android:background="@drawable/bg_hsl_orange"
+                android:contentDescription="@string/hsl_orange" />
+
+            <View
+                android:id="@+id/btnHslYellow"
+                style="@style/Widget.Rawloom.HslDot"
+                android:background="@drawable/bg_hsl_yellow"
+                android:contentDescription="@string/hsl_yellow" />
+
+            <View
+                android:id="@+id/btnHslGreen"
+                style="@style/Widget.Rawloom.HslDot"
+                android:background="@drawable/bg_hsl_green"
+                android:contentDescription="@string/hsl_green" />
+
+            <View
+                android:id="@+id/btnHslAqua"
+                style="@style/Widget.Rawloom.HslDot"
+                android:background="@drawable/bg_hsl_aqua"
+                android:contentDescription="@string/hsl_aqua" />
+
+            <View
+                android:id="@+id/btnHslBlue"
+                style="@style/Widget.Rawloom.HslDot"
+                android:background="@drawable/bg_hsl_blue"
+                android:contentDescription="@string/hsl_blue" />
+
+            <View
+                android:id="@+id/btnHslPurple"
+                style="@style/Widget.Rawloom.HslDot"
+                android:background="@drawable/bg_hsl_purple"
+                android:contentDescription="@string/hsl_purple" />
+
+            <View
+                android:id="@+id/btnHslMagenta"
+                style="@style/Widget.Rawloom.HslDot"
+                android:layout_marginEnd="0dp"
+                android:background="@drawable/bg_hsl_magenta"
+                android:contentDescription="@string/hsl_magenta" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <include android:id="@+id/sliderHslHue" layout="@layout/view_luma_slider" />
+    <include android:id="@+id/sliderHslSat" layout="@layout/view_luma_slider" />
+    <include android:id="@+id/sliderHslLum" layout="@layout/view_luma_slider" />
+</LinearLayout>

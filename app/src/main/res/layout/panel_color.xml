@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Панель инструментов «Цвет» -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <include android:id="@+id/sliderTemperature" layout="@layout/view_luma_slider" />
+    <include android:id="@+id/sliderTint" layout="@layout/view_luma_slider" />
+    <include android:id="@+id/sliderVibrance" layout="@layout/view_luma_slider" />
+    <include android:id="@+id/sliderSaturation" layout="@layout/view_luma_slider" />
+</LinearLayout>

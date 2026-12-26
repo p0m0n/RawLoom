@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Главный экран фотолаборатории Rawloom -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootCoordinator"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/luma_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Верхняя панель редактора -->
+        <LinearLayout
+            android:id="@+id/topToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/luma_surface"
+            android:elevation="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:paddingHorizontal="8dp"
+                android:text="@string/app_name"
+                android:textColor="@color/luma_amber"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnOpen"
+                style="@style/Widget.Rawloom.TopIconButton"
+                android:contentDescription="@string/cd_open"
+                app:srcCompat="@drawable/ic_open"
+                app:tint="@color/luma_text" />
+
+            <LinearLayout
+                android:id="@+id/photoToolbarActions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageButton
+                    android:id="@+id/btnUndo"
+                    style="@style/Widget.Rawloom.TopIconButton"
+                    android:contentDescription="@string/cd_undo"
+                    app:srcCompat="@drawable/ic_undo"
+                    app:tint="@color/luma_text" />
+
+                <ImageButton
+                    android:id="@+id/btnRedo"
+                    style="@style/Widget.Rawloom.TopIconButton"
+                    android:contentDescription="@string/cd_redo"
+                    app:srcCompat="@drawable/ic_redo"
+                    app:tint="@color/luma_text" />
+
+                <ImageButton
+                    android:id="@+id/btnOriginal"
+                    style="@style/Widget.Rawloom.TopIconButton"
+                    android:contentDescription="@string/cd_original"
+                    app:srcCompat="@drawable/ic_original"
+                    app:tint="@color/luma_text_muted" />
+
+                <ImageButton
+                    android:id="@+id/btnSplit"
+                    style="@style/Widget.Rawloom.TopIconButton"
+                    android:contentDescription="@string/cd_split"
+                    app:srcCompat="@drawable/ic_split"
+                    app:tint="@color/luma_text" />
+
+                <ImageButton
+                    android:id="@+id/btnHistogram"
+                    style="@style/Widget.Rawloom.TopIconButton"
+                    android:contentDescription="@string/cd_histogram"
+                    app:srcCompat="@drawable/ic_histogram"
+                    app:tint="@color/luma_cyan" />
+
+                <ImageButton
+                    android:id="@+id/btnInfo"
+                    style="@style/Widget.Rawloom.TopIconButton"
+                    android:contentDescription="@string/cd_info"
+                    app:srcCompat="@drawable/ic_info"
+                    app:tint="@color/luma_text" />
+
+                <ImageButton
+                    android:id="@+id/btnExport"
+                    style="@style/Widget.Rawloom.TopIconButton"
+                    android:contentDescription="@string/cd_export"
+                    app:srcCompat="@drawable/ic_export"
+                    app:tint="@color/luma_amber" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnSettings"
+                style="@style/Widget.Rawloom.TopIconButton"
+                android:contentDescription="@string/cd_settings"
+                app:srcCompat="@drawable/ic_settings"
+                app:tint="@color/luma_text_muted" />
+        </LinearLayout>
+
+        <!-- Область предпросмотра OpenGL ES 3.0 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/luma_viewport_bg">
+
+            <com.devalexbyte.rawloom.ui.LumaGlSurfaceView
+                android:id="@+id/glPhotoView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <!-- Пустой экран до выбора фото -->
+            <LinearLayout
+                android:id="@+id/emptyStateContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="28dp">
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_tune"
+                    app:tint="@color/luma_amber" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="@string/empty_title"
+                    android:textColor="@color/luma_text"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="@string/empty_subtitle"
+                    android:textColor="@color/luma_text_muted"
+                    android:textSize="13sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEmptyOpen"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/action_pick_file"
+                    android:textColor="@color/luma_on_amber"
+                    app:backgroundTint="@color/luma_amber"
+                    app:icon="@drawable/ic_open"
+                    app:iconTint="@color/luma_on_amber" />
+
+                <TextView
+                    android:id="@+id/txtLibRawStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textColor="@color/luma_text_muted"
+                    android:textSize="11sp"
+                    tools:text="LibRaw: 0.21.3" />
+            </LinearLayout>
+
+            <!-- Бейдж формата / 16-BIT RAW -->
+            <LinearLayout
+                android:id="@+id/formatBadgeContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_badge_dark"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/txtFormatBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/luma_amber"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    tools:text="CR3" />
+
+                <TextView
+                    android:id="@+id/txtRaw16BitBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/badge_raw_16bit"
+                    android:textColor="@color/luma_text"
+                    android:textSize="10sp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/txtOriginalBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/badge_original"
+                    android:textColor="@color/luma_amber"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Живая RGB-гистограмма -->
+            <com.devalexbyte.rawloom.ui.HistogramView
+                android:id="@+id/histogramView"
+                android:layout_width="@dimen/histogram_width"
+                android:layout_height="@dimen/histogram_height"
+                android:layout_gravity="top|end"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_histogram"
+                android:padding="4dp"
+                android:visibility="gone" />
+
+            <!-- Ползунок шторки До/После -->
+            <com.google.android.material.slider.Slider
+                android:id="@+id/splitSlider"
+                style="@style/Widget.Rawloom.Slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginBottom="6dp"
+                android:value="0.5"
+                android:valueFrom="0.05"
+                android:valueTo="0.95"
+                android:visibility="gone" />
+
+            <!-- Индикатор декодирования / экспорта -->
+            <LinearLayout
+                android:id="@+id/loadingOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/luma_overlay_scrim"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ProgressBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:indeterminateTint="@color/luma_amber" />
+
+                <TextView
+                    android:id="@+id/txtLoadingLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/status_loading_raw"
+                    android:textColor="@color/luma_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Нижняя панель проявки -->
+        <LinearLayout
+            android:id="@+id/adjustmentDeck"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/luma_surface"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/luma_surface_bar"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp">
+
+                <ImageButton
+                    android:id="@+id/btnCopy"
+                    style="@style/Widget.Rawloom.QuickIconButton"
+                    android:contentDescription="@string/cd_copy"
+                    app:srcCompat="@drawable/ic_copy"
+                    app:tint="@color/luma_text_muted" />
+
+                <ImageButton
+                    android:id="@+id/btnPaste"
+                    style="@style/Widget.Rawloom.QuickIconButton"
+                    android:contentDescription="@string/cd_paste"
+                    app:srcCompat="@drawable/ic_paste"
+                    app:tint="@color/luma_text_disabled" />
+
+                <ImageButton
+                    android:id="@+id/btnRotate"
+                    style="@style/Widget.Rawloom.QuickIconButton"
+                    android:contentDescription="@string/cd_rotate"
+                    app:srcCompat="@drawable/ic_rotate"
+                    app:tint="@color/luma_text_muted" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnReset"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:text="@string/action_reset"
+                    android:textColor="@color/luma_text_muted"
+                    android:textSize="12sp"
+                    app:icon="@drawable/ic_reset"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/luma_text_muted" />
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp">
+
+                    <TextView
+                        android:id="@+id/tabLight"
+                        style="@style/Widget.Rawloom.TabPill"
+                        android:text="@string/tab_light" />
+
+                    <TextView
+                        android:id="@+id/tabColor"
+                        style="@style/Widget.Rawloom.TabPill"
+                        android:text="@string/tab_color" />
+
+                    <TextView
+                        android:id="@+id/tabHsl"
+                        style="@style/Widget.Rawloom.TabPill"
+                        android:text="@string/tab_hsl" />
+
+                    <TextView
+                        android:id="@+id/tabDetail"
+                        style="@style/Widget.Rawloom.TabPill"
+                        android:text="@string/tab_detail" />
+
+                    <TextView
+                        android:id="@+id/tabPresets"
+                        style="@style/Widget.Rawloom.TabPill"
+                        android:layout_marginEnd="0dp"
+                        android:text="@string/tab_presets" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/deck_scroll_height"
+                android:paddingBottom="10dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <include
+                        android:id="@+id/panelLight"
+                        layout="@layout/panel_light" />
+
+                    <include
+                        android:id="@+id/panelColor"
+                        layout="@layout/panel_color"
+                        android:visibility="gone" />
+
+                    <include
+                        android:id="@+id/panelHsl"
+                        layout="@layout/panel_hsl"
+                        android:visibility="gone" />
+
+                    <include
+                        android:id="@+id/panelDetail"
+                        layout="@layout/panel_detail"
+                        android:visibility="gone" />
+
+                    <include
+                        android:id="@+id/panelPresets"
+                        layout="@layout/panel_presets"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- Нижний адаптивный баннер AdMob -->
+        <include
+            android:id="@+id/adBannerInclude"
+            layout="@layout/view_ad_banner" />
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

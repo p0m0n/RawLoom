@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Переиспользуемые стили кнопок, вкладок, свотчей и ползунков Rawloom -->
+<resources>
+    <style name="Widget.Rawloom.TopIconButton" parent="">
+        <item name="android:layout_width">@dimen/topbar_icon_size</item>
+        <item name="android:layout_height">@dimen/topbar_icon_size</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <style name="Widget.Rawloom.QuickIconButton" parent="">
+        <item name="android:layout_width">@dimen/quickbar_icon_size</item>
+        <item name="android:layout_height">@dimen/quickbar_icon_size</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <style name="Widget.Rawloom.TabPill" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/bg_tab_pill</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingVertical">7dp</item>
+        <item name="android:textColor">@color/luma_text</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="Widget.Rawloom.HslDot" parent="">
+        <item name="android:layout_width">@dimen/hsl_dot_size</item>
+        <item name="android:layout_height">@dimen/hsl_dot_size</item>
+        <item name="android:layout_marginEnd">10dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.Rawloom.PresetButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:textColor">@color/luma_text</item>
+        <item name="android:textSize">12sp</item>
+        <item name="strokeColor">@color/luma_divider</item>
+        <item name="cornerRadius">10dp</item>
+    </style>
+
+    <style name="Widget.Rawloom.Slider" parent="Widget.Material3.Slider">
+        <item name="thumbColor">@color/luma_amber</item>
+        <item name="trackColorActive">@color/luma_amber</item>
+        <item name="trackColorInactive">@color/luma_surface_high</item>
+        <item name="haloRadius">14dp</item>
+        <item name="thumbRadius">7dp</item>
+        <item name="trackHeight">3dp</item>
+        <item name="labelBehavior">gone</item>
+    </style>
+
+    <style name="Widget.Rawloom.SectionHeader" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textColor">@color/luma_amber</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

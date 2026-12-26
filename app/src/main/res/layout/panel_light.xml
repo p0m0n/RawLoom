@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Панель инструментов «Свет» -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <include android:id="@+id/sliderExposure" layout="@layout/view_luma_slider" />
+    <include android:id="@+id/sliderContrast" layout="@layout/view_luma_slider" />
+    <include android:id="@+id/sliderHighlights" layout="@layout/view_luma_slider" />
+    <include android:id="@+id/sliderShadows" layout="@layout/view_luma_slider" />
+    <include android:id="@+id/sliderWhites" layout="@layout/view_luma_slider" />
+    <include android:id="@+id/sliderBlacks" layout="@layout/view_luma_slider" />
+</LinearLayout>

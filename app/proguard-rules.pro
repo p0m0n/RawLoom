@@ -1,0 +1,2 @@
+-keep class com.devalexbyte.rawloom.raw.NativeRawBridge { *; }
+-keep class com.devalexbyte.rawloom.raw.NativeRawResult { *; }

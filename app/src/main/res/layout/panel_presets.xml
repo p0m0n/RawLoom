@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Панель встроенных пресетов и загрузки 3D LUT (все кнопки описаны в XML) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPresetReset"
+                style="@style/Widget.Rawloom.PresetButton"
+                android:text="@string/preset_reset" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPresetLandscape"
+                style="@style/Widget.Rawloom.PresetButton"
+                android:text="@string/preset_landscape" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPresetTealOrange"
+                style="@style/Widget.Rawloom.PresetButton"
+                android:text="@string/preset_teal_orange" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPresetGoldenHour"
+                style="@style/Widget.Rawloom.PresetButton"
+                android:text="@string/preset_golden_hour" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPresetMoodyFilm"
+                style="@style/Widget.Rawloom.PresetButton"
+                android:text="@string/preset_moody_film" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPresetBwDramatic"
+                style="@style/Widget.Rawloom.PresetButton"
+                android:layout_marginEnd="0dp"
+                android:text="@string/preset_bw_dramatic" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="4dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLoadLut"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/action_load_lut"
+            android:textColor="@color/luma_cyan"
+            android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnClearLut"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/action_clear_lut"
+            android:textColor="@color/luma_amber"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <include
+        android:id="@+id/sliderLutIntensity"
+        layout="@layout/view_luma_slider"
+        android:visibility="gone" />
+</LinearLayout>

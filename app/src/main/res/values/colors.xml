@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Цветовая палитра тёмной фотолаборатории Rawloom -->
+<resources>
+    <color name="luma_bg">#FF0D0E10</color>
+    <color name="luma_viewport_bg">#FF090A0C</color>
+    <color name="luma_surface">#FF16181D</color>
+    <color name="luma_surface_bar">#FF121418</color>
+    <color name="luma_surface_high">#FF20232B</color>
+    <color name="luma_divider">#26FFFFFF</color>
+    <color name="luma_amber">#FFE5A93C</color>
+    <color name="luma_on_amber">#FF14110A</color>
+    <color name="luma_cyan">#FF4CC9F0</color>
+    <color name="luma_text">#FFF2F4F8</color>
+    <color name="luma_text_muted">#FF8E95A5</color>
+    <color name="luma_text_disabled">#598E95A5</color>
+    <color name="luma_overlay_scrim">#99000000</color>
+    <color name="luma_badge_bg">#B0101216</color>
+    <color name="luma_histogram_bg">#B80D0E10</color>
+    <color name="luma_histogram_border">#33FFFFFF</color>
+
+    <!-- 8-канальный HSL-микшер -->
+    <color name="hsl_red">#FFE53935</color>
+    <color name="hsl_orange">#FFFB8C00</color>
+    <color name="hsl_yellow">#FFFDD835</color>
+    <color name="hsl_green">#FF43A047</color>
+    <color name="hsl_aqua">#FF00ACC1</color>
+    <color name="hsl_blue">#FF1E88E5</color>
+    <color name="hsl_purple">#FF8E24AA</color>
+    <color name="hsl_magenta">#FFD81B60</color>
+</resources>

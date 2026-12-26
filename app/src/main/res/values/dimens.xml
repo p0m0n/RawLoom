@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Размеры и отступы интерфейса Rawloom -->
+<resources>
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="topbar_icon_size">44dp</dimen>
+    <dimen name="quickbar_icon_size">42dp</dimen>
+    <dimen name="deck_scroll_height">220dp</dimen>
+    <dimen name="histogram_width">144dp</dimen>
+    <dimen name="histogram_height">64dp</dimen>
+    <dimen name="hsl_dot_size">34dp</dimen>
+    <dimen name="slider_horizontal_padding">16dp</dimen>
+    <dimen name="card_corner_radius">14dp</dimen>
+</resources>

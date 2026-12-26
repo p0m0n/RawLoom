@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Основная тёмная тема Material 3 приложения Rawloom -->
+<resources>
+    <style name="Theme.Rawloom" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/luma_amber</item>
+        <item name="colorOnPrimary">@color/luma_on_amber</item>
+        <item name="colorSecondary">@color/luma_cyan</item>
+        <item name="colorSurface">@color/luma_surface</item>
+        <item name="colorSurfaceVariant">@color/luma_surface_high</item>
+        <item name="android:colorBackground">@color/luma_bg</item>
+        <item name="android:windowBackground">@color/luma_bg</item>
+        <item name="android:textColorPrimary">@color/luma_text</item>
+        <item name="android:textColorSecondary">@color/luma_text_muted</item>
+    </style>
+</resources>
