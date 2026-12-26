@@ -1,22 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Цветовая палитра тёмной фотолаборатории Rawloom -->
+<!-- Цветовая палитра Warm Terracotta для фотолаборатории RawLoom -->
 <resources>
-    <color name="luma_bg">#FF0D0E10</color>
-    <color name="luma_viewport_bg">#FF090A0C</color>
-    <color name="luma_surface">#FF16181D</color>
-    <color name="luma_surface_bar">#FF121418</color>
-    <color name="luma_surface_high">#FF20232B</color>
-    <color name="luma_divider">#26FFFFFF</color>
-    <color name="luma_amber">#FFE5A93C</color>
-    <color name="luma_on_amber">#FF14110A</color>
-    <color name="luma_cyan">#FF4CC9F0</color>
-    <color name="luma_text">#FFF2F4F8</color>
-    <color name="luma_text_muted">#FF8E95A5</color>
-    <color name="luma_text_disabled">#598E95A5</color>
-    <color name="luma_overlay_scrim">#99000000</color>
-    <color name="luma_badge_bg">#B0101216</color>
-    <color name="luma_histogram_bg">#B80D0E10</color>
-    <color name="luma_histogram_border">#33FFFFFF</color>
+    <!-- Тёплые тёмные поверхности и фон -->
+    <color name="luma_bg">#FF120F0E</color>
+    <color name="luma_viewport_bg">#FF0B0908</color>
+    <color name="luma_surface">#FF1C1715</color>
+    <color name="luma_surface_bar">#FF161210</color>
+    <color name="luma_surface_high">#FF2A221F</color>
+    <color name="luma_divider">#33F2D5C9</color>
+
+    <!-- Фирменные акценты Warm Terracotta -->
+    <color name="luma_amber">#FFD46A43</color>
+    <color name="luma_on_amber">#FF1B0E09</color>
+    <color name="luma_cyan">#FFE8A87C</color>
+    <color name="terracotta_container">#FF4A2518</color>
+    <color name="terracotta_on_container">#FFFFDBD0</color>
+    <color name="terracotta_halo">#33D46A43</color>
+
+    <!-- Текст и полупрозрачные подложки -->
+    <color name="luma_text">#FFF7EFEA</color>
+    <color name="luma_text_muted">#FFB8A59B</color>
+    <color name="luma_text_disabled">#59B8A59B</color>
+    <color name="luma_overlay_scrim">#A60B0908</color>
+    <color name="luma_badge_bg">#C216110F</color>
+    <color name="luma_histogram_bg">#C4120E0C</color>
+    <color name="luma_histogram_border">#3DF2D5C9</color>
 
     <!-- 8-канальный HSL-микшер -->
     <color name="hsl_red">#FFE53935</color>

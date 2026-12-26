@@ -72,7 +72,7 @@ class LumaGlRenderer : GLSurfaceView.Renderer {
         photoTextureId = 0
         lutTextureId = 0
         hasLutTexture = false
-        GLES30.glClearColor(0.051f, 0.055f, 0.063f, 1f)
+        GLES30.glClearColor(0.043f, 0.035f, 0.031f, 1f)
         program = createProgram(LumaShaders.VERTEX_SHADER, LumaShaders.FRAGMENT_SHADER)
         if (currentPhoto != null) photoDirty = true
         if (currentLut != null) lutDirty = true

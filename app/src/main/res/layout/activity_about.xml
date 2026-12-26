@@ -73,7 +73,7 @@
                 android:layout_marginTop="4dp"
                 android:textColor="@color/luma_text_muted"
                 android:textSize="13sp"
-                tools:text="Версия 0.4.0" />
+                tools:text="Версия 1.0.0" />
 
             <TextView
                 android:id="@+id/txtAboutLibRaw"

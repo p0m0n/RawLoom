@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Основная тёмная тема Material 3 приложения Rawloom -->
+<!-- Основная тёмная тема Material 3 (Warm Terracotta) приложения RawLoom -->
 <resources>
     <style name="Theme.Rawloom" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/luma_amber</item>
         <item name="colorOnPrimary">@color/luma_on_amber</item>
+        <item name="colorPrimaryContainer">@color/terracotta_container</item>
+        <item name="colorOnPrimaryContainer">@color/terracotta_on_container</item>
         <item name="colorSecondary">@color/luma_cyan</item>
+        <item name="colorOnSecondary">@color/luma_on_amber</item>
         <item name="colorSurface">@color/luma_surface</item>
+        <item name="colorOnSurface">@color/luma_text</item>
         <item name="colorSurfaceVariant">@color/luma_surface_high</item>
+        <item name="colorOnSurfaceVariant">@color/luma_text_muted</item>
+        <item name="colorOutline">@color/luma_divider</item>
         <item name="android:colorBackground">@color/luma_bg</item>
         <item name="android:windowBackground">@color/luma_bg</item>
         <item name="android:textColorPrimary">@color/luma_text</item>

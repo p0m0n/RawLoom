@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Переиспользуемые стили кнопок, вкладок, свотчей и ползунков Rawloom -->
+<!-- Переиспользуемые стили кнопок, вкладок, свотчей и ползунков RawLoom (Warm Terracotta) -->
 <resources>
     <style name="Widget.Rawloom.TopIconButton" parent="">
         <item name="android:layout_width">@dimen/topbar_icon_size</item>
@@ -50,6 +50,7 @@
         <item name="thumbColor">@color/luma_amber</item>
         <item name="trackColorActive">@color/luma_amber</item>
         <item name="trackColorInactive">@color/luma_surface_high</item>
+        <item name="haloColor">@color/terracotta_halo</item>
         <item name="haloRadius">14dp</item>
         <item name="thumbRadius">7dp</item>
         <item name="trackHeight">3dp</item>
