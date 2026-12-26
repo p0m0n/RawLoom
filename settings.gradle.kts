@@ -21,5 +21,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Rawloom"
+rootProject.name = "RawLoom"
 include(":app")

@@ -40,13 +40,13 @@ object LumaOffscreenExporter {
     ): String = withContext(Dispatchers.Default) {
         val bitmap = renderOffscreenFbo(buffer, recipe, lut)
         try {
-            val cleanName = baseFileName.substringBeforeLast('.').ifBlank { "Rawloom" }
-            val outName = "${cleanName}_Rawloom_${System.currentTimeMillis()}.${format.ext}"
+            val cleanName = baseFileName.substringBeforeLast('.').ifBlank { "RawLoom" }
+            val outName = "${cleanName}_RawLoom_${System.currentTimeMillis()}.${format.ext}"
 
             val values = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, outName)
                 put(MediaStore.Images.Media.MIME_TYPE, format.mimeType)
-                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Rawloom")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/RawLoom")
                 put(MediaStore.Images.Media.IS_PENDING, 1)
             }
 

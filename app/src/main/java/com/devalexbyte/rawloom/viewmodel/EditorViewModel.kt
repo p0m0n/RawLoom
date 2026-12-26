@@ -248,7 +248,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                 _uiState.update {
                     it.copy(
                         isExporting = false,
-                        statusMessage = "Сохранено в Pictures/Rawloom/$savedName"
+                        statusMessage = "Сохранено в Pictures/RawLoom/$savedName"
                     )
                 }
             } catch (t: Throwable) {

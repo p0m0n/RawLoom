@@ -1,0 +1,1242 @@
+diff --git a/app/src/debug/res/values/strings.xml b/app/src/debug/res/values/strings.xml
+deleted file mode 100644
+index f0fc3d9..0000000
+--- a/app/src/debug/res/values/strings.xml
++++ /dev/null
+@@ -1,7 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Официальные тестовые идентификаторы Google AdMob для debug-сборки -->
+-<resources>
+-    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+-    <string name="admob_banner_id" translatable="false">ca-app-pub-3940256099942544/6300978111</string>
+-    <string name="admob_interstitial_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+-</resources>
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index c9d3170..45b284c 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<!-- Манифест приложения Rawloom (com.devalexbyte.rawloom) -->
++<!-- Манифест приложения RawLoom (com.devalexbyte.rawloom) -->
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ 
+     <uses-permission android:name="android.permission.INTERNET" />
+diff --git a/app/src/main/java/com/devalexbyte/rawloom/gl/LumaOffscreenExporter.kt b/app/src/main/java/com/devalexbyte/rawloom/gl/LumaOffscreenExporter.kt
+index 013e885..0f6b80d 100644
+--- a/app/src/main/java/com/devalexbyte/rawloom/gl/LumaOffscreenExporter.kt
++++ b/app/src/main/java/com/devalexbyte/rawloom/gl/LumaOffscreenExporter.kt
+@@ -40,13 +40,13 @@ object LumaOffscreenExporter {
+     ): String = withContext(Dispatchers.Default) {
+         val bitmap = renderOffscreenFbo(buffer, recipe, lut)
+         try {
+-            val cleanName = baseFileName.substringBeforeLast('.').ifBlank { "Rawloom" }
+-            val outName = "${cleanName}_Rawloom_${System.currentTimeMillis()}.${format.ext}"
++            val cleanName = baseFileName.substringBeforeLast('.').ifBlank { "RawLoom" }
++            val outName = "${cleanName}_RawLoom_${System.currentTimeMillis()}.${format.ext}"
+ 
+             val values = ContentValues().apply {
+                 put(MediaStore.Images.Media.DISPLAY_NAME, outName)
+                 put(MediaStore.Images.Media.MIME_TYPE, format.mimeType)
+-                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Rawloom")
++                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/RawLoom")
+                 put(MediaStore.Images.Media.IS_PENDING, 1)
+             }
+ 
+diff --git a/app/src/main/java/com/devalexbyte/rawloom/viewmodel/EditorViewModel.kt b/app/src/main/java/com/devalexbyte/rawloom/viewmodel/EditorViewModel.kt
+index ee650a7..52ea15e 100644
+--- a/app/src/main/java/com/devalexbyte/rawloom/viewmodel/EditorViewModel.kt
++++ b/app/src/main/java/com/devalexbyte/rawloom/viewmodel/EditorViewModel.kt
+@@ -248,7 +248,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application)
+                 _uiState.update {
+                     it.copy(
+                         isExporting = false,
+-                        statusMessage = "Сохранено в Pictures/Rawloom/$savedName"
++                        statusMessage = "Сохранено в Pictures/RawLoom/$savedName"
+                     )
+                 }
+             } catch (t: Throwable) {
+diff --git a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
+new file mode 100644
+index 0000000..b4d441b
+--- /dev/null
++++ b/app/src/main/res/values-de/strings.xml
+@@ -0,0 +1,90 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Lokalisierte Zeichenketten für RawLoom (Deutsch) -->
++<resources>
++    <string name="app_tagline">RAW-Entwicklung &amp; Farbkorrektur</string>
++    <string name="cd_back">Zurück</string>
++    <string name="cd_open">Datei öffnen</string>
++    <string name="cd_undo">Rückgängig</string>
++    <string name="cd_redo">Wiederholen</string>
++    <string name="cd_original">Original</string>
++    <string name="cd_split">Vorher/Nachher-Teilung</string>
++    <string name="cd_histogram">Histogramm</string>
++    <string name="cd_info">EXIF-Informationen</string>
++    <string name="cd_export">Exportieren</string>
++    <string name="cd_settings">Einstellungen</string>
++    <string name="cd_copy">Einstellungen kopieren</string>
++    <string name="cd_paste">Einstellungen einfügen</string>
++    <string name="cd_rotate">Um 90° drehen</string>
++    <string name="action_reset">Zurücksetzen</string>
++    <string name="empty_title">RAW oder Foto öffnen</string>
++    <string name="empty_subtitle">Unterstützt CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG, HEIF.\nZerstörungsfreie Entwicklung mit OpenGL ES 3.0.</string>
++    <string name="action_pick_file">Datei wählen</string>
++    <string name="badge_raw_16bit">16-BIT RAW</string>
++    <string name="badge_original">ORIGINAL</string>
++    <string name="status_loading_raw">RAW wird dekodiert…</string>
++    <string name="status_exporting">Export in voller Auflösung…</string>
++    <string name="tab_light">Licht</string>
++    <string name="tab_color">Farbe</string>
++    <string name="tab_hsl">HSL</string>
++    <string name="tab_detail">Details</string>
++    <string name="tab_presets">LUT / Presets</string>
++    <string name="slider_exposure">Belichtung (EV)</string>
++    <string name="slider_contrast">Kontrast</string>
++    <string name="slider_highlights">Lichter</string>
++    <string name="slider_shadows">Tiefen</string>
++    <string name="slider_whites">Weiß</string>
++    <string name="slider_blacks">Schwarz</string>
++    <string name="slider_temperature">Temperatur</string>
++    <string name="slider_tint">Farbton</string>
++    <string name="slider_vibrance">Dynamik</string>
++    <string name="slider_saturation">Sättigung</string>
++    <string name="hsl_red">Rot</string>
++    <string name="hsl_orange">Orange</string>
++    <string name="hsl_yellow">Gelb</string>
++    <string name="hsl_green">Grün</string>
++    <string name="hsl_aqua">Türkis</string>
++    <string name="hsl_blue">Blau</string>
++    <string name="hsl_purple">Violett</string>
++    <string name="hsl_magenta">Magenta</string>
++    <string name="slider_hsl_hue">Farbton (Hue)</string>
++    <string name="slider_hsl_saturation">Sättigung</string>
++    <string name="slider_hsl_luminance">Luminanz</string>
++    <string name="slider_clarity">Klarheit</string>
++    <string name="slider_sharpen">Schärfe</string>
++    <string name="slider_vignette">Vignette</string>
++    <string name="slider_grain">Filmkorn</string>
++    <string name="slider_horizon">Horizont (°)</string>
++    <string name="preset_reset">Original</string>
++    <string name="preset_landscape">Landschaft Pro</string>
++    <string name="preset_teal_orange">Kino T&amp;O</string>
++    <string name="preset_golden_hour">Warmer Abend</string>
++    <string name="preset_moody_film">Film 400</string>
++    <string name="preset_bw_dramatic">S/W Drama</string>
++    <string name="action_load_lut">.cube 3D LUT laden</string>
++    <string name="action_clear_lut">LUT entfernen</string>
++    <string name="slider_lut_intensity">LUT-Intensität</string>
++    <string name="dialog_info_title">Bildinformationen</string>
++    <string name="exif_label_file">Datei</string>
++    <string name="exif_label_format">Format</string>
++    <string name="exif_label_camera">Kamera</string>
++    <string name="exif_label_exposure">Belichtung</string>
++    <string name="exif_label_engine">LibRaw-Engine</string>
++    <string name="dialog_close">Schließen</string>
++    <string name="dialog_export_title">Bild exportieren</string>
++    <string name="dialog_export_message">Das Rendering erfolgt per GPU (FBO) in voller Auflösung und wird in Pictures/RawLoom gespeichert.</string>
++    <string name="dialog_export_jpeg">JPEG 95%</string>
++    <string name="dialog_export_png">PNG (Verlustfrei)</string>
++    <string name="dialog_cancel">Abbrechen</string>
++    <string name="settings_title">Einstellungen</string>
++    <string name="settings_section_editor">EDITOR</string>
++    <string name="settings_section_info">INFORMATION</string>
++    <string name="settings_histogram_default">Histogramm standardmäßig anzeigen</string>
++    <string name="settings_histogram_desc">Live-RGB-Histogramm über dem Bild einblenden</string>
++    <string name="settings_about_title">Über die App</string>
++    <string name="settings_about_subtitle">Version, LibRaw und Entwickler</string>
++    <string name="about_title">Über die App</string>
++    <string name="about_description">RawLoom ist ein mobiles Fotolabor zur zerstörungsfreien Entwicklung von Kamera-RAWs (CR3, CR2, NEF, ARW, RAF, DNG) und Bildern mit OpenGL ES 3.0.</string>
++    <string name="about_section_authors">ENTWICKLER</string>
++    <string name="about_version_fmt">Version %1$s</string>
++    <string name="about_libraw_fmt">LibRaw: %1$s</string>
++</resources>
+diff --git a/app/src/main/res/values-es/strings.xml b/app/src/main/res/values-es/strings.xml
+new file mode 100644
+index 0000000..394bb0b
+--- /dev/null
++++ b/app/src/main/res/values-es/strings.xml
+@@ -0,0 +1,90 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Cadenas localizadas de RawLoom (Español) -->
++<resources>
++    <string name="app_tagline">Revelado RAW y gradación de color</string>
++    <string name="cd_back">Atrás</string>
++    <string name="cd_open">Abrir archivo</string>
++    <string name="cd_undo">Deshacer</string>
++    <string name="cd_redo">Rehacer</string>
++    <string name="cd_original">Original</string>
++    <string name="cd_split">División Antes/Después</string>
++    <string name="cd_histogram">Histograma</string>
++    <string name="cd_info">Info EXIF</string>
++    <string name="cd_export">Exportar</string>
++    <string name="cd_settings">Ajustes</string>
++    <string name="cd_copy">Copiar ajustes</string>
++    <string name="cd_paste">Pegar ajustes</string>
++    <string name="cd_rotate">Girar 90°</string>
++    <string name="action_reset">Restabl.</string>
++    <string name="empty_title">Abre un RAW o una foto</string>
++    <string name="empty_subtitle">Compatible con CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG y HEIF.\nRevelado no destructivo con OpenGL ES 3.0.</string>
++    <string name="action_pick_file">Elegir archivo</string>
++    <string name="badge_raw_16bit">16-BIT RAW</string>
++    <string name="badge_original">ORIGINAL</string>
++    <string name="status_loading_raw">Decodificando RAW…</string>
++    <string name="status_exporting">Exportando a resolución completa…</string>
++    <string name="tab_light">Luz</string>
++    <string name="tab_color">Color</string>
++    <string name="tab_hsl">HSL</string>
++    <string name="tab_detail">Detalle</string>
++    <string name="tab_presets">LUT / Preajustes</string>
++    <string name="slider_exposure">Exposición (EV)</string>
++    <string name="slider_contrast">Contraste</string>
++    <string name="slider_highlights">Altas luces</string>
++    <string name="slider_shadows">Sombras</string>
++    <string name="slider_whites">Blancos</string>
++    <string name="slider_blacks">Negros</string>
++    <string name="slider_temperature">Temperatura</string>
++    <string name="slider_tint">Matiz</string>
++    <string name="slider_vibrance">Intensidad</string>
++    <string name="slider_saturation">Saturación</string>
++    <string name="hsl_red">Rojo</string>
++    <string name="hsl_orange">Naranja</string>
++    <string name="hsl_yellow">Amarillo</string>
++    <string name="hsl_green">Verde</string>
++    <string name="hsl_aqua">Aguamarina</string>
++    <string name="hsl_blue">Azul</string>
++    <string name="hsl_purple">Púrpura</string>
++    <string name="hsl_magenta">Magenta</string>
++    <string name="slider_hsl_hue">Tono (Hue)</string>
++    <string name="slider_hsl_saturation">Saturación</string>
++    <string name="slider_hsl_luminance">Luminancia</string>
++    <string name="slider_clarity">Claridad</string>
++    <string name="slider_sharpen">Nitidez</string>
++    <string name="slider_vignette">Viñeta</string>
++    <string name="slider_grain">Grano de película</string>
++    <string name="slider_horizon">Horizonte (°)</string>
++    <string name="preset_reset">Original</string>
++    <string name="preset_landscape">Paisaje Pro</string>
++    <string name="preset_teal_orange">Cine T&amp;O</string>
++    <string name="preset_golden_hour">Atardecer cálido</string>
++    <string name="preset_moody_film">Película 400</string>
++    <string name="preset_bw_dramatic">B/N Drama</string>
++    <string name="action_load_lut">Cargar .cube 3D LUT</string>
++    <string name="action_clear_lut">Quitar LUT</string>
++    <string name="slider_lut_intensity">Intensidad LUT</string>
++    <string name="dialog_info_title">Información de la foto</string>
++    <string name="exif_label_file">Archivo</string>
++    <string name="exif_label_format">Formato</string>
++    <string name="exif_label_camera">Cámara</string>
++    <string name="exif_label_exposure">Exposición</string>
++    <string name="exif_label_engine">Motor LibRaw</string>
++    <string name="dialog_close">Cerrar</string>
++    <string name="dialog_export_title">Exportar imagen</string>
++    <string name="dialog_export_message">El renderizado se realiza en GPU (FBO) a máxima resolución y se guarda en Pictures/RawLoom.</string>
++    <string name="dialog_export_jpeg">JPEG 95%</string>
++    <string name="dialog_export_png">PNG (Sin pérdida)</string>
++    <string name="dialog_cancel">Cancelar</string>
++    <string name="settings_title">Ajustes</string>
++    <string name="settings_section_editor">EDITOR</string>
++    <string name="settings_section_info">INFORMACIÓN</string>
++    <string name="settings_histogram_default">Mostrar histograma por defecto</string>
++    <string name="settings_histogram_desc">Mostrar un histograma RGB en vivo sobre la imagen</string>
++    <string name="settings_about_title">Acerca de</string>
++    <string name="settings_about_subtitle">Versión, LibRaw y desarrollador</string>
++    <string name="about_title">Acerca de</string>
++    <string name="about_description">RawLoom es un laboratorio fotográfico móvil para el revelado no destructivo de archivos RAW (CR3, CR2, NEF, ARW, RAF, DNG) e imágenes con OpenGL ES 3.0.</string>
++    <string name="about_section_authors">DESARROLLADOR</string>
++    <string name="about_version_fmt">Versión %1$s</string>
++    <string name="about_libraw_fmt">LibRaw: %1$s</string>
++</resources>
+diff --git a/app/src/main/res/values-fr/strings.xml b/app/src/main/res/values-fr/strings.xml
+new file mode 100644
+index 0000000..8b13a0b
+--- /dev/null
++++ b/app/src/main/res/values-fr/strings.xml
+@@ -0,0 +1,90 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Chaînes localisées pour RawLoom (Français) -->
++<resources>
++    <string name="app_tagline">Développement RAW &amp; étalonnage</string>
++    <string name="cd_back">Retour</string>
++    <string name="cd_open">Ouvrir un fichier</string>
++    <string name="cd_undo">Annuler</string>
++    <string name="cd_redo">Rétablir</string>
++    <string name="cd_original">Original</string>
++    <string name="cd_split">Avant / Après</string>
++    <string name="cd_histogram">Histogramme</string>
++    <string name="cd_info">Infos EXIF</string>
++    <string name="cd_export">Exporter</string>
++    <string name="cd_settings">Paramètres</string>
++    <string name="cd_copy">Copier les réglages</string>
++    <string name="cd_paste">Coller les réglages</string>
++    <string name="cd_rotate">Pivoter de 90°</string>
++    <string name="action_reset">Réinit.</string>
++    <string name="empty_title">Ouvrir un RAW ou une photo</string>
++    <string name="empty_subtitle">Prend en charge CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG, HEIF.\nDéveloppement non destructif OpenGL ES 3.0.</string>
++    <string name="action_pick_file">Choisir un fichier</string>
++    <string name="badge_raw_16bit">16-BIT RAW</string>
++    <string name="badge_original">ORIGINAL</string>
++    <string name="status_loading_raw">Décodage RAW…</string>
++    <string name="status_exporting">Exportation pleine résolution…</string>
++    <string name="tab_light">Lumière</string>
++    <string name="tab_color">Couleur</string>
++    <string name="tab_hsl">TSL</string>
++    <string name="tab_detail">Détails</string>
++    <string name="tab_presets">LUT / Prérégl.</string>
++    <string name="slider_exposure">Exposition (EV)</string>
++    <string name="slider_contrast">Contraste</string>
++    <string name="slider_highlights">Hautes lumières</string>
++    <string name="slider_shadows">Ombres</string>
++    <string name="slider_whites">Blancs</string>
++    <string name="slider_blacks">Noirs</string>
++    <string name="slider_temperature">Température</string>
++    <string name="slider_tint">Teinte</string>
++    <string name="slider_vibrance">Vibrance</string>
++    <string name="slider_saturation">Saturation</string>
++    <string name="hsl_red">Rouge</string>
++    <string name="hsl_orange">Orange</string>
++    <string name="hsl_yellow">Jaune</string>
++    <string name="hsl_green">Vert</string>
++    <string name="hsl_aqua">Cyan</string>
++    <string name="hsl_blue">Bleu</string>
++    <string name="hsl_purple">Violet</string>
++    <string name="hsl_magenta">Magenta</string>
++    <string name="slider_hsl_hue">Teinte (Hue)</string>
++    <string name="slider_hsl_saturation">Saturation</string>
++    <string name="slider_hsl_luminance">Luminance</string>
++    <string name="slider_clarity">Clarté</string>
++    <string name="slider_sharpen">Netteté</string>
++    <string name="slider_vignette">Vignettage</string>
++    <string name="slider_grain">Grain argentique</string>
++    <string name="slider_horizon">Horizon (°)</string>
++    <string name="preset_reset">Original</string>
++    <string name="preset_landscape">Paysage Pro</string>
++    <string name="preset_teal_orange">Cinéma T&amp;O</string>
++    <string name="preset_golden_hour">Coucher doré</string>
++    <string name="preset_moody_film">Film 400</string>
++    <string name="preset_bw_dramatic">N&amp;B Drame</string>
++    <string name="action_load_lut">Charger .cube 3D LUT</string>
++    <string name="action_clear_lut">Retirer LUT</string>
++    <string name="slider_lut_intensity">Intensité LUT</string>
++    <string name="dialog_info_title">Informations sur la photo</string>
++    <string name="exif_label_file">Fichier</string>
++    <string name="exif_label_format">Format</string>
++    <string name="exif_label_camera">Appareil</string>
++    <string name="exif_label_exposure">Exposition</string>
++    <string name="exif_label_engine">Moteur LibRaw</string>
++    <string name="dialog_close">Fermer</string>
++    <string name="dialog_export_title">Exporter l\'image</string>
++    <string name="dialog_export_message">Le rendu est effectué sur GPU (FBO) en pleine résolution et enregistré dans Pictures/RawLoom.</string>
++    <string name="dialog_export_jpeg">JPEG 95%</string>
++    <string name="dialog_export_png">PNG (Sans perte)</string>
++    <string name="dialog_cancel">Annuler</string>
++    <string name="settings_title">Paramètres</string>
++    <string name="settings_section_editor">ÉDITEUR</string>
++    <string name="settings_section_info">INFORMATIONS</string>
++    <string name="settings_histogram_default">Afficher l\'histogramme par défaut</string>
++    <string name="settings_histogram_desc">Afficher un histogramme RVB en direct sur l\'image</string>
++    <string name="settings_about_title">À propos</string>
++    <string name="settings_about_subtitle">Version, LibRaw et développeur</string>
++    <string name="about_title">À propos</string>
++    <string name="about_description">RawLoom est un laboratoire photo mobile dédié au développement non destructif des fichiers RAW (CR3, CR2, NEF, ARW, RAF, DNG) et images via OpenGL ES 3.0.</string>
++    <string name="about_section_authors">DÉVELOPPEUR</string>
++    <string name="about_version_fmt">Version %1$s</string>
++    <string name="about_libraw_fmt">LibRaw : %1$s</string>
++</resources>
+diff --git a/app/src/main/res/values-it/strings.xml b/app/src/main/res/values-it/strings.xml
+new file mode 100644
+index 0000000..283cfd9
+--- /dev/null
++++ b/app/src/main/res/values-it/strings.xml
+@@ -0,0 +1,90 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Stringhe localizzate per RawLoom (Italiano) -->
++<resources>
++    <string name="app_tagline">Sviluppo RAW e color grading</string>
++    <string name="cd_back">Indietro</string>
++    <string name="cd_open">Apri file</string>
++    <string name="cd_undo">Annulla</string>
++    <string name="cd_redo">Ripeti</string>
++    <string name="cd_original">Originale</string>
++    <string name="cd_split">Confronto Prima/Dopo</string>
++    <string name="cd_histogram">Istogramma</string>
++    <string name="cd_info">Info EXIF</string>
++    <string name="cd_export">Esporta</string>
++    <string name="cd_settings">Impostazioni</string>
++    <string name="cd_copy">Copia regolazioni</string>
++    <string name="cd_paste">Incolla regolazioni</string>
++    <string name="cd_rotate">Ruota di 90°</string>
++    <string name="action_reset">Ripristina</string>
++    <string name="empty_title">Apri un RAW o una foto</string>
++    <string name="empty_subtitle">Supporta CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG, HEIF.\nSviluppo non distruttivo su OpenGL ES 3.0.</string>
++    <string name="action_pick_file">Scegli file</string>
++    <string name="badge_raw_16bit">16-BIT RAW</string>
++    <string name="badge_original">ORIGINALE</string>
++    <string name="status_loading_raw">Decodifica RAW…</string>
++    <string name="status_exporting">Esportazione a piena risoluzione…</string>
++    <string name="tab_light">Luce</string>
++    <string name="tab_color">Colore</string>
++    <string name="tab_hsl">HSL</string>
++    <string name="tab_detail">Dettagli</string>
++    <string name="tab_presets">LUT / Preset</string>
++    <string name="slider_exposure">Esposizione (EV)</string>
++    <string name="slider_contrast">Contrasto</string>
++    <string name="slider_highlights">Alte luci</string>
++    <string name="slider_shadows">Ombre</string>
++    <string name="slider_whites">Bianchi</string>
++    <string name="slider_blacks">Neri</string>
++    <string name="slider_temperature">Temperatura</string>
++    <string name="slider_tint">Tinta</string>
++    <string name="slider_vibrance">Vividezza</string>
++    <string name="slider_saturation">Saturazione</string>
++    <string name="hsl_red">Rosso</string>
++    <string name="hsl_orange">Arancio</string>
++    <string name="hsl_yellow">Giallo</string>
++    <string name="hsl_green">Verde</string>
++    <string name="hsl_aqua">Ciano</string>
++    <string name="hsl_blue">Blu</string>
++    <string name="hsl_purple">Viola</string>
++    <string name="hsl_magenta">Magenta</string>
++    <string name="slider_hsl_hue">Tonalità (Hue)</string>
++    <string name="slider_hsl_saturation">Saturazione</string>
++    <string name="slider_hsl_luminance">Luminanza</string>
++    <string name="slider_clarity">Chiarezza</string>
++    <string name="slider_sharpen">Nitidezza</string>
++    <string name="slider_vignette">Vignettatura</string>
++    <string name="slider_grain">Grana pellicola</string>
++    <string name="slider_horizon">Orizzonte (°)</string>
++    <string name="preset_reset">Originale</string>
++    <string name="preset_landscape">Paesaggio Pro</string>
++    <string name="preset_teal_orange">Cinema T&amp;O</string>
++    <string name="preset_golden_hour">Tramonto caldo</string>
++    <string name="preset_moody_film">Pellicola 400</string>
++    <string name="preset_bw_dramatic">B/N Dramma</string>
++    <string name="action_load_lut">Carica .cube 3D LUT</string>
++    <string name="action_clear_lut">Rimuovi LUT</string>
++    <string name="slider_lut_intensity">Intensità LUT</string>
++    <string name="dialog_info_title">Informazioni foto</string>
++    <string name="exif_label_file">File</string>
++    <string name="exif_label_format">Formato</string>
++    <string name="exif_label_camera">Fotocamera</string>
++    <string name="exif_label_exposure">Esposizione</string>
++    <string name="exif_label_engine">Motore LibRaw</string>
++    <string name="dialog_close">Chiudi</string>
++    <string name="dialog_export_title">Esporta immagine</string>
++    <string name="dialog_export_message">Il rendering avviene su GPU (FBO) a piena risoluzione e viene salvato in Pictures/RawLoom.</string>
++    <string name="dialog_export_jpeg">JPEG 95%</string>
++    <string name="dialog_export_png">PNG (Senza perdita)</string>
++    <string name="dialog_cancel">Annulla</string>
++    <string name="settings_title">Impostazioni</string>
++    <string name="settings_section_editor">EDITOR</string>
++    <string name="settings_section_info">INFORMAZIONI</string>
++    <string name="settings_histogram_default">Mostra istogramma per impostazione predefinita</string>
++    <string name="settings_histogram_desc">Visualizza un istogramma RGB in tempo reale sull\'immagine</string>
++    <string name="settings_about_title">Informazioni</string>
++    <string name="settings_about_subtitle">Versione, LibRaw e sviluppatore</string>
++    <string name="about_title">Informazioni</string>
++    <string name="about_description">RawLoom è un laboratorio fotografico mobile per lo sviluppo non distruttivo di file RAW (CR3, CR2, NEF, ARW, RAF, DNG) e immagini con OpenGL ES 3.0.</string>
++    <string name="about_section_authors">SVILUPPATORE</string>
++    <string name="about_version_fmt">Versione %1$s</string>
++    <string name="about_libraw_fmt">LibRaw: %1$s</string>
++</resources>
+diff --git a/app/src/main/res/values-ja/strings.xml b/app/src/main/res/values-ja/strings.xml
+new file mode 100644
+index 0000000..8d8a0e8
+--- /dev/null
++++ b/app/src/main/res/values-ja/strings.xml
+@@ -0,0 +1,90 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- RawLoom ローカライズ文字列（日本語） -->
++<resources>
++    <string name="app_tagline">RAW現像＆カラーグレーディング</string>
++    <string name="cd_back">戻る</string>
++    <string name="cd_open">ファイルを開く</string>
++    <string name="cd_undo">元に戻す</string>
++    <string name="cd_redo">やり直す</string>
++    <string name="cd_original">オリジナル</string>
++    <string name="cd_split">前後比較</string>
++    <string name="cd_histogram">ヒストグラム</string>
++    <string name="cd_info">EXIF情報</string>
++    <string name="cd_export">書き出し</string>
++    <string name="cd_settings">設定</string>
++    <string name="cd_copy">調整をコピー</string>
++    <string name="cd_paste">調整を貼り付け</string>
++    <string name="cd_rotate">90°回転</string>
++    <string name="action_reset">リセット</string>
++    <string name="empty_title">RAWまたは写真を開く</string>
++    <string name="empty_subtitle">CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG, HEIFに対応。\nOpenGL ES 3.0による非破壊RAW現像。</string>
++    <string name="action_pick_file">ファイルを選択</string>
++    <string name="badge_raw_16bit">16-BIT RAW</string>
++    <string name="badge_original">オリジナル</string>
++    <string name="status_loading_raw">RAWをデコード中…</string>
++    <string name="status_exporting">フル解像度で書き出し中…</string>
++    <string name="tab_light">ライト</string>
++    <string name="tab_color">カラー</string>
++    <string name="tab_hsl">HSL</string>
++    <string name="tab_detail">ディテール</string>
++    <string name="tab_presets">LUT / プリセット</string>
++    <string name="slider_exposure">露光量 (EV)</string>
++    <string name="slider_contrast">コントラスト</string>
++    <string name="slider_highlights">ハイライト</string>
++    <string name="slider_shadows">シャドウ</string>
++    <string name="slider_whites">白レベル</string>
++    <string name="slider_blacks">黒レベル</string>
++    <string name="slider_temperature">色温度</string>
++    <string name="slider_tint">色かぶり補正</string>
++    <string name="slider_vibrance">自然な彩度</string>
++    <string name="slider_saturation">彩度</string>
++    <string name="hsl_red">レッド</string>
++    <string name="hsl_orange">オレンジ</string>
++    <string name="hsl_yellow">イエロー</string>
++    <string name="hsl_green">グリーン</string>
++    <string name="hsl_aqua">アクア</string>
++    <string name="hsl_blue">ブルー</string>
++    <string name="hsl_purple">パープル</string>
++    <string name="hsl_magenta">マゼンタ</string>
++    <string name="slider_hsl_hue">色相 (Hue)</string>
++    <string name="slider_hsl_saturation">彩度</string>
++    <string name="slider_hsl_luminance">輝度</string>
++    <string name="slider_clarity">明瞭度</string>
++    <string name="slider_sharpen">シャープ</string>
++    <string name="slider_vignette">周辺光量</string>
++    <string name="slider_grain">フィルム粒子</string>
++    <string name="slider_horizon">水平補正 (°)</string>
++    <string name="preset_reset">オリジナル</string>
++    <string name="preset_landscape">風景 Pro</string>
++    <string name="preset_teal_orange">シネマ T&amp;O</string>
++    <string name="preset_golden_hour">夕焼けウォーム</string>
++    <string name="preset_moody_film">フィルム 400</string>
++    <string name="preset_bw_dramatic">モノクロドラマ</string>
++    <string name="action_load_lut">.cube 3D LUTを読込</string>
++    <string name="action_clear_lut">LUTを解除</string>
++    <string name="slider_lut_intensity">LUT強度</string>
++    <string name="dialog_info_title">写真情報</string>
++    <string name="exif_label_file">ファイル</string>
++    <string name="exif_label_format">フォーマット</string>
++    <string name="exif_label_camera">カメラ</string>
++    <string name="exif_label_exposure">撮影設定</string>
++    <string name="exif_label_engine">LibRawエンジン</string>
++    <string name="dialog_close">閉じる</string>
++    <string name="dialog_export_title">画像を書き出し</string>
++    <string name="dialog_export_message">GPU (FBO) でフル解像度レンダリングし、Pictures/RawLoom に保存します。</string>
++    <string name="dialog_export_jpeg">JPEG 95%</string>
++    <string name="dialog_export_png">PNG (可逆)</string>
++    <string name="dialog_cancel">キャンセル</string>
++    <string name="settings_title">設定</string>
++    <string name="settings_section_editor">エディター</string>
++    <string name="settings_section_info">情報</string>
++    <string name="settings_histogram_default">ヒストグラムを既定で表示</string>
++    <string name="settings_histogram_desc">画像上にリアルタイムRGBヒストグラムを表示します</string>
++    <string name="settings_about_title">アプリについて</string>
++    <string name="settings_about_subtitle">バージョン、LibRaw、開発者</string>
++    <string name="about_title">アプリについて</string>
++    <string name="about_description">RawLoomは、OpenGL ES 3.0によるカメラRAW（CR3, CR2, NEF, ARW, RAF, DNG）および画像の非破壊現像モバイルフォト現像アプリです。</string>
++    <string name="about_section_authors">開発者</string>
++    <string name="about_version_fmt">バージョン %1$s</string>
++    <string name="about_libraw_fmt">LibRaw: %1$s</string>
++</resources>
+diff --git a/app/src/main/res/values-pl/strings.xml b/app/src/main/res/values-pl/strings.xml
+new file mode 100644
+index 0000000..df5d5d1
+--- /dev/null
++++ b/app/src/main/res/values-pl/strings.xml
+@@ -0,0 +1,90 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Zlokalizowane napisy RawLoom (Polski) -->
++<resources>
++    <string name="app_tagline">Wywoływanie RAW i korekcja barwna</string>
++    <string name="cd_back">Wstecz</string>
++    <string name="cd_open">Otwórz plik</string>
++    <string name="cd_undo">Cofnij</string>
++    <string name="cd_redo">Ponów</string>
++    <string name="cd_original">Oryginał</string>
++    <string name="cd_split">Podział Przed/Po</string>
++    <string name="cd_histogram">Histogram</string>
++    <string name="cd_info">Informacje EXIF</string>
++    <string name="cd_export">Eksportuj</string>
++    <string name="cd_settings">Ustawienia</string>
++    <string name="cd_copy">Kopiuj ustawienia</string>
++    <string name="cd_paste">Wklej ustawienia</string>
++    <string name="cd_rotate">Obróć o 90°</string>
++    <string name="action_reset">Resetuj</string>
++    <string name="empty_title">Otwórz plik RAW lub zdjęcie</string>
++    <string name="empty_subtitle">Obsługa CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG i HEIF.\nNieniszczące wywoływanie w OpenGL ES 3.0.</string>
++    <string name="action_pick_file">Wybierz plik</string>
++    <string name="badge_raw_16bit">16-BIT RAW</string>
++    <string name="badge_original">ORYGINAŁ</string>
++    <string name="status_loading_raw">Dekodowanie RAW…</string>
++    <string name="status_exporting">Eksport w pełnej rozdzielczości…</string>
++    <string name="tab_light">Światło</string>
++    <string name="tab_color">Kolor</string>
++    <string name="tab_hsl">HSL</string>
++    <string name="tab_detail">Detale</string>
++    <string name="tab_presets">LUT / Presety</string>
++    <string name="slider_exposure">Ekspozycja (EV)</string>
++    <string name="slider_contrast">Kontrast</string>
++    <string name="slider_highlights">Światła</string>
++    <string name="slider_shadows">Cienie</string>
++    <string name="slider_whites">Biele</string>
++    <string name="slider_blacks">Czernie</string>
++    <string name="slider_temperature">Temperatura</string>
++    <string name="slider_tint">Tinta</string>
++    <string name="slider_vibrance">Jaskrawość</string>
++    <string name="slider_saturation">Nasycenie</string>
++    <string name="hsl_red">Czerw.</string>
++    <string name="hsl_orange">Pomar.</string>
++    <string name="hsl_yellow">Żółty</string>
++    <string name="hsl_green">Zielony</string>
++    <string name="hsl_aqua">Turkus</string>
++    <string name="hsl_blue">Nieb.</string>
++    <string name="hsl_purple">Fiolet</string>
++    <string name="hsl_magenta">Magenta</string>
++    <string name="slider_hsl_hue">Odcień (Hue)</string>
++    <string name="slider_hsl_saturation">Nasycenie</string>
++    <string name="slider_hsl_luminance">Luminancja</string>
++    <string name="slider_clarity">Przejrzystość</string>
++    <string name="slider_sharpen">Wyostrzanie</string>
++    <string name="slider_vignette">Winieta</string>
++    <string name="slider_grain">Ziarno filmu</string>
++    <string name="slider_horizon">Horyzont (°)</string>
++    <string name="preset_reset">Oryginał</string>
++    <string name="preset_landscape">Krajobraz Pro</string>
++    <string name="preset_teal_orange">Kino T&amp;O</string>
++    <string name="preset_golden_hour">Ciepły zachód</string>
++    <string name="preset_moody_film">Film 400</string>
++    <string name="preset_bw_dramatic">Cz-B Dramat</string>
++    <string name="action_load_lut">Wczytaj .cube 3D LUT</string>
++    <string name="action_clear_lut">Usuń LUT</string>
++    <string name="slider_lut_intensity">Intensywność LUT</string>
++    <string name="dialog_info_title">Informacje o zdjęciu</string>
++    <string name="exif_label_file">Plik</string>
++    <string name="exif_label_format">Format</string>
++    <string name="exif_label_camera">Aparat</string>
++    <string name="exif_label_exposure">Ekspozycja</string>
++    <string name="exif_label_engine">Silnik LibRaw</string>
++    <string name="dialog_close">Zamknij</string>
++    <string name="dialog_export_title">Eksport obrazu</string>
++    <string name="dialog_export_message">Renderowanie odbywa się na GPU (FBO) w pełnej rozdzielczości i zapisuje plik w Pictures/RawLoom.</string>
++    <string name="dialog_export_jpeg">JPEG 95%</string>
++    <string name="dialog_export_png">PNG (Bezstratny)</string>
++    <string name="dialog_cancel">Anuluj</string>
++    <string name="settings_title">Ustawienia</string>
++    <string name="settings_section_editor">EDYTOR</string>
++    <string name="settings_section_info">INFORMACJE</string>
++    <string name="settings_histogram_default">Domyślnie pokazuj histogram</string>
++    <string name="settings_histogram_desc">Wyświetlaj żywy histogram RGB na zdjęciu</string>
++    <string name="settings_about_title">O aplikacji</string>
++    <string name="settings_about_subtitle">Wersja, LibRaw i twórca</string>
++    <string name="about_title">O aplikacji</string>
++    <string name="about_description">RawLoom to mobilne laboratorium fotograficzne do nieniszczącego wywoływania plików RAW (CR3, CR2, NEF, ARW, RAF, DNG) oraz zdjęć w OpenGL ES 3.0.</string>
++    <string name="about_section_authors">TWÓRCA</string>
++    <string name="about_version_fmt">Wersja %1$s</string>
++    <string name="about_libraw_fmt">LibRaw: %1$s</string>
++</resources>
+diff --git a/app/src/main/res/values-pt-rBR/strings.xml b/app/src/main/res/values-pt-rBR/strings.xml
+new file mode 100644
+index 0000000..fe6677b
+--- /dev/null
++++ b/app/src/main/res/values-pt-rBR/strings.xml
+@@ -0,0 +1,90 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Strings localizadas do RawLoom (Português do Brasil) -->
++<resources>
++    <string name="app_tagline">Revelação RAW e color grading</string>
++    <string name="cd_back">Voltar</string>
++    <string name="cd_open">Abrir arquivo</string>
++    <string name="cd_undo">Desfazer</string>
++    <string name="cd_redo">Refazer</string>
++    <string name="cd_original">Original</string>
++    <string name="cd_split">Divisão Antes/Depois</string>
++    <string name="cd_histogram">Histograma</string>
++    <string name="cd_info">Info EXIF</string>
++    <string name="cd_export">Exportar</string>
++    <string name="cd_settings">Configurações</string>
++    <string name="cd_copy">Copiar ajustes</string>
++    <string name="cd_paste">Colar ajustes</string>
++    <string name="cd_rotate">Girar 90°</string>
++    <string name="action_reset">Redefinir</string>
++    <string name="empty_title">Abra um RAW ou foto</string>
++    <string name="empty_subtitle">Suporte a CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG e HEIF.\nRevelação não destrutiva em OpenGL ES 3.0.</string>
++    <string name="action_pick_file">Escolher arquivo</string>
++    <string name="badge_raw_16bit">16-BIT RAW</string>
++    <string name="badge_original">ORIGINAL</string>
++    <string name="status_loading_raw">Decodificando RAW…</string>
++    <string name="status_exporting">Exportando em resolução máxima…</string>
++    <string name="tab_light">Luz</string>
++    <string name="tab_color">Cor</string>
++    <string name="tab_hsl">HSL</string>
++    <string name="tab_detail">Detalhe</string>
++    <string name="tab_presets">LUT / Presets</string>
++    <string name="slider_exposure">Exposição (EV)</string>
++    <string name="slider_contrast">Contraste</string>
++    <string name="slider_highlights">Realces</string>
++    <string name="slider_shadows">Sombras</string>
++    <string name="slider_whites">Brancos</string>
++    <string name="slider_blacks">Pretos</string>
++    <string name="slider_temperature">Temperatura</string>
++    <string name="slider_tint">Matiz</string>
++    <string name="slider_vibrance">Vibração</string>
++    <string name="slider_saturation">Saturação</string>
++    <string name="hsl_red">Vermelho</string>
++    <string name="hsl_orange">Laranja</string>
++    <string name="hsl_yellow">Amarelo</string>
++    <string name="hsl_green">Verde</string>
++    <string name="hsl_aqua">Ciano</string>
++    <string name="hsl_blue">Azul</string>
++    <string name="hsl_purple">Roxo</string>
++    <string name="hsl_magenta">Magenta</string>
++    <string name="slider_hsl_hue">Matiz (Hue)</string>
++    <string name="slider_hsl_saturation">Saturação</string>
++    <string name="slider_hsl_luminance">Luminância</string>
++    <string name="slider_clarity">Claridade</string>
++    <string name="slider_sharpen">Nitidez</string>
++    <string name="slider_vignette">Vinheta</string>
++    <string name="slider_grain">Granulado</string>
++    <string name="slider_horizon">Horizonte (°)</string>
++    <string name="preset_reset">Original</string>
++    <string name="preset_landscape">Paisagem Pro</string>
++    <string name="preset_teal_orange">Cinema T&amp;O</string>
++    <string name="preset_golden_hour">Pôr do Sol</string>
++    <string name="preset_moody_film">Filme 400</string>
++    <string name="preset_bw_dramatic">P&amp;B Drama</string>
++    <string name="action_load_lut">Carregar .cube 3D LUT</string>
++    <string name="action_clear_lut">Remover LUT</string>
++    <string name="slider_lut_intensity">Intensidade LUT</string>
++    <string name="dialog_info_title">Informações da foto</string>
++    <string name="exif_label_file">Arquivo</string>
++    <string name="exif_label_format">Formato</string>
++    <string name="exif_label_camera">Câmera</string>
++    <string name="exif_label_exposure">Exposição</string>
++    <string name="exif_label_engine">Motor LibRaw</string>
++    <string name="dialog_close">Fechar</string>
++    <string name="dialog_export_title">Exportar imagem</string>
++    <string name="dialog_export_message">A renderização é feita na GPU (FBO) em resolução total e salva em Pictures/RawLoom.</string>
++    <string name="dialog_export_jpeg">JPEG 95%</string>
++    <string name="dialog_export_png">PNG (Sem perdas)</string>
++    <string name="dialog_cancel">Cancelar</string>
++    <string name="settings_title">Configurações</string>
++    <string name="settings_section_editor">EDITOR</string>
++    <string name="settings_section_info">INFORMAÇÕES</string>
++    <string name="settings_histogram_default">Mostrar histograma por padrão</string>
++    <string name="settings_histogram_desc">Exibir um histograma RGB ao vivo sobre a imagem</string>
++    <string name="settings_about_title">Sobre</string>
++    <string name="settings_about_subtitle">Versão, LibRaw e desenvolvedor</string>
++    <string name="about_title">Sobre</string>
++    <string name="about_description">RawLoom é um laboratório fotográfico móvel para revelação não destrutiva de arquivos RAW (CR3, CR2, NEF, ARW, RAF, DNG) e imagens com OpenGL ES 3.0.</string>
++    <string name="about_section_authors">DESENVOLVEDOR</string>
++    <string name="about_version_fmt">Versão %1$s</string>
++    <string name="about_libraw_fmt">LibRaw: %1$s</string>
++</resources>
+diff --git a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru/strings.xml
+new file mode 100644
+index 0000000..9260669
+--- /dev/null
++++ b/app/src/main/res/values-ru/strings.xml
+@@ -0,0 +1,90 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Локализованные строки интерфейса RawLoom (русский) -->
++<resources>
++    <string name="app_tagline">RAW-проявка и цветокоррекция</string>
++    <string name="cd_back">Назад</string>
++    <string name="cd_open">Открыть файл</string>
++    <string name="cd_undo">Отменить</string>
++    <string name="cd_redo">Повторить</string>
++    <string name="cd_original">Оригинал</string>
++    <string name="cd_split">Шторка До/После</string>
++    <string name="cd_histogram">Гистограмма</string>
++    <string name="cd_info">Информация EXIF</string>
++    <string name="cd_export">Экспорт</string>
++    <string name="cd_settings">Настройки</string>
++    <string name="cd_copy">Копировать настройки</string>
++    <string name="cd_paste">Вставить настройки</string>
++    <string name="cd_rotate">Повернуть на 90°</string>
++    <string name="action_reset">Сброс</string>
++    <string name="empty_title">Откройте RAW или фото</string>
++    <string name="empty_subtitle">Поддержка CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG, HEIF.\nНедеструктивная проявка на OpenGL ES 3.0.</string>
++    <string name="action_pick_file">Выбрать файл</string>
++    <string name="badge_raw_16bit">16-BIT RAW</string>
++    <string name="badge_original">ОРИГИНАЛ</string>
++    <string name="status_loading_raw">Декодирование RAW…</string>
++    <string name="status_exporting">Экспорт полного кадра…</string>
++    <string name="tab_light">Свет</string>
++    <string name="tab_color">Цвет</string>
++    <string name="tab_hsl">HSL</string>
++    <string name="tab_detail">Детали</string>
++    <string name="tab_presets">LUT / Пресеты</string>
++    <string name="slider_exposure">Экспозиция (EV)</string>
++    <string name="slider_contrast">Контраст</string>
++    <string name="slider_highlights">Света</string>
++    <string name="slider_shadows">Тени</string>
++    <string name="slider_whites">Белые</string>
++    <string name="slider_blacks">Чёрные</string>
++    <string name="slider_temperature">Температура</string>
++    <string name="slider_tint">Оттенок</string>
++    <string name="slider_vibrance">Красочность</string>
++    <string name="slider_saturation">Насыщенность</string>
++    <string name="hsl_red">Красный</string>
++    <string name="hsl_orange">Оранжевый</string>
++    <string name="hsl_yellow">Жёлтый</string>
++    <string name="hsl_green">Зелёный</string>
++    <string name="hsl_aqua">Бирюзовый</string>
++    <string name="hsl_blue">Синий</string>
++    <string name="hsl_purple">Фиолет.</string>
++    <string name="hsl_magenta">Пурпур.</string>
++    <string name="slider_hsl_hue">Оттенок (Hue)</string>
++    <string name="slider_hsl_saturation">Насыщенность</string>
++    <string name="slider_hsl_luminance">Яркость</string>
++    <string name="slider_clarity">Чёткость</string>
++    <string name="slider_sharpen">Резкость</string>
++    <string name="slider_vignette">Виньетка</string>
++    <string name="slider_grain">Зерно плёнки</string>
++    <string name="slider_horizon">Горизонт (°)</string>
++    <string name="preset_reset">Оригинал</string>
++    <string name="preset_landscape">Пейзаж Pro</string>
++    <string name="preset_teal_orange">Кино T&amp;O</string>
++    <string name="preset_golden_hour">Тёплый закат</string>
++    <string name="preset_moody_film">Плёнка 400</string>
++    <string name="preset_bw_dramatic">Ч/Б Драма</string>
++    <string name="action_load_lut">Загрузить .cube 3D LUT</string>
++    <string name="action_clear_lut">Убрать LUT</string>
++    <string name="slider_lut_intensity">Интенсивность LUT</string>
++    <string name="dialog_info_title">Информация о кадре</string>
++    <string name="exif_label_file">Файл</string>
++    <string name="exif_label_format">Формат</string>
++    <string name="exif_label_camera">Камера</string>
++    <string name="exif_label_exposure">Параметры</string>
++    <string name="exif_label_engine">Движок LibRaw</string>
++    <string name="dialog_close">Закрыть</string>
++    <string name="dialog_export_title">Экспорт изображения</string>
++    <string name="dialog_export_message">Рендеринг выполняется на GPU (FBO) в полном разрешении и сохраняется в папку Pictures/RawLoom.</string>
++    <string name="dialog_export_jpeg">JPEG 95%</string>
++    <string name="dialog_export_png">PNG (без потерь)</string>
++    <string name="dialog_cancel">Отмена</string>
++    <string name="settings_title">Настройки</string>
++    <string name="settings_section_editor">РЕДАКТОР</string>
++    <string name="settings_section_info">ИНФОРМАЦИЯ</string>
++    <string name="settings_histogram_default">Показывать гистограмму по умолчанию</string>
++    <string name="settings_histogram_desc">Отображать живую RGB-гистограмму поверх кадра</string>
++    <string name="settings_about_title">О приложении</string>
++    <string name="settings_about_subtitle">Версия, LibRaw и разработчик</string>
++    <string name="about_title">О приложении</string>
++    <string name="about_description">RawLoom — мобильная фотолаборатория для недеструктивной проявки камерных RAW (CR3, CR2, NEF, ARW, RAF, DNG) и изображений на OpenGL ES 3.0.</string>
++    <string name="about_section_authors">РАЗРАБОТЧИК</string>
++    <string name="about_version_fmt">Версия %1$s</string>
++    <string name="about_libraw_fmt">LibRaw: %1$s</string>
++</resources>
+diff --git a/app/src/main/res/values-tr/strings.xml b/app/src/main/res/values-tr/strings.xml
+new file mode 100644
+index 0000000..b941fa6
+--- /dev/null
++++ b/app/src/main/res/values-tr/strings.xml
+@@ -0,0 +1,90 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- RawLoom yerelleştirilmiş dizeleri (Türkçe) -->
++<resources>
++    <string name="app_tagline">RAW işleme ve renk düzenleme</string>
++    <string name="cd_back">Geri</string>
++    <string name="cd_open">Dosya aç</string>
++    <string name="cd_undo">Geri al</string>
++    <string name="cd_redo">Yinele</string>
++    <string name="cd_original">Orijinal</string>
++    <string name="cd_split">Önce / Sonra</string>
++    <string name="cd_histogram">Histogram</string>
++    <string name="cd_info">EXIF bilgisi</string>
++    <string name="cd_export">Dışa aktar</string>
++    <string name="cd_settings">Ayarlar</string>
++    <string name="cd_copy">Ayarları kopyala</string>
++    <string name="cd_paste">Ayarları yapıştır</string>
++    <string name="cd_rotate">90° döndür</string>
++    <string name="action_reset">Sıfırla</string>
++    <string name="empty_title">Bir RAW veya fotoğraf açın</string>
++    <string name="empty_subtitle">CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG ve HEIF desteği.\nOpenGL ES 3.0 ile tahribatsız RAW işleme.</string>
++    <string name="action_pick_file">Dosya seç</string>
++    <string name="badge_raw_16bit">16-BIT RAW</string>
++    <string name="badge_original">ORİJİNAL</string>
++    <string name="status_loading_raw">RAW çözülüyor…</string>
++    <string name="status_exporting">Tam çözünürlükte dışa aktarılıyor…</string>
++    <string name="tab_light">Işık</string>
++    <string name="tab_color">Renk</string>
++    <string name="tab_hsl">HSL</string>
++    <string name="tab_detail">Detay</string>
++    <string name="tab_presets">LUT / Hazır</string>
++    <string name="slider_exposure">Pozlama (EV)</string>
++    <string name="slider_contrast">Kontrast</string>
++    <string name="slider_highlights">Açık tonlar</string>
++    <string name="slider_shadows">Gölgeler</string>
++    <string name="slider_whites">Beyazlar</string>
++    <string name="slider_blacks">Siyahlar</string>
++    <string name="slider_temperature">Sıcaklık</string>
++    <string name="slider_tint">Renk tonu</string>
++    <string name="slider_vibrance">Canlılık</string>
++    <string name="slider_saturation">Doygunluk</string>
++    <string name="hsl_red">Kırmızı</string>
++    <string name="hsl_orange">Turuncu</string>
++    <string name="hsl_yellow">Sarı</string>
++    <string name="hsl_green">Yeşil</string>
++    <string name="hsl_aqua">Turkuaz</string>
++    <string name="hsl_blue">Mavi</string>
++    <string name="hsl_purple">Mor</string>
++    <string name="hsl_magenta">Eflatun</string>
++    <string name="slider_hsl_hue">Ton (Hue)</string>
++    <string name="slider_hsl_saturation">Doygunluk</string>
++    <string name="slider_hsl_luminance">Parlaklık</string>
++    <string name="slider_clarity">Netlik</string>
++    <string name="slider_sharpen">Keskinlik</string>
++    <string name="slider_vignette">Vinyet</string>
++    <string name="slider_grain">Film greni</string>
++    <string name="slider_horizon">Ufuk (°)</string>
++    <string name="preset_reset">Orijinal</string>
++    <string name="preset_landscape">Manzara Pro</string>
++    <string name="preset_teal_orange">Sinema T&amp;O</string>
++    <string name="preset_golden_hour">Sıcak gün batımı</string>
++    <string name="preset_moody_film">Film 400</string>
++    <string name="preset_bw_dramatic">S/B Dram</string>
++    <string name="action_load_lut">.cube 3D LUT yükle</string>
++    <string name="action_clear_lut">LUT kaldır</string>
++    <string name="slider_lut_intensity">LUT Yoğunluğu</string>
++    <string name="dialog_info_title">Fotoğraf Bilgisi</string>
++    <string name="exif_label_file">Dosya</string>
++    <string name="exif_label_format">Biçim</string>
++    <string name="exif_label_camera">Kamera</string>
++    <string name="exif_label_exposure">Pozlama</string>
++    <string name="exif_label_engine">LibRaw Motoru</string>
++    <string name="dialog_close">Kapat</string>
++    <string name="dialog_export_title">Görüntüyü Dışa Aktar</string>
++    <string name="dialog_export_message">GPU (FBO) üzerinde tam çözünürlükte işlenir ve Pictures/RawLoom klasörüne kaydedilir.</string>
++    <string name="dialog_export_jpeg">JPEG 95%</string>
++    <string name="dialog_export_png">PNG (Kayıpsız)</string>
++    <string name="dialog_cancel">İptal</string>
++    <string name="settings_title">Ayarlar</string>
++    <string name="settings_section_editor">DÜZENLEYİCİ</string>
++    <string name="settings_section_info">BİLGİ</string>
++    <string name="settings_histogram_default">Histogramı varsayılan olarak göster</string>
++    <string name="settings_histogram_desc">Görüntü üzerinde canlı RGB histogramı göster</string>
++    <string name="settings_about_title">Hakkında</string>
++    <string name="settings_about_subtitle">Sürüm, LibRaw ve geliştirici</string>
++    <string name="about_title">Hakkında</string>
++    <string name="about_description">RawLoom, OpenGL ES 3.0 destekli kamera RAW (CR3, CR2, NEF, ARW, RAF, DNG) ve fotoğraf tahribatsız işleme mobil laboratuvarıdır.</string>
++    <string name="about_section_authors">GELİŞTİRİCİ</string>
++    <string name="about_version_fmt">Sürüm %1$s</string>
++    <string name="about_libraw_fmt">LibRaw: %1$s</string>
++</resources>
+diff --git a/app/src/main/res/values-uk/strings.xml b/app/src/main/res/values-uk/strings.xml
+new file mode 100644
+index 0000000..c66ce2a
+--- /dev/null
++++ b/app/src/main/res/values-uk/strings.xml
+@@ -0,0 +1,90 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Локалізовані рядки інтерфейсу RawLoom (українська) -->
++<resources>
++    <string name="app_tagline">RAW-проявлення та кольорокорекція</string>
++    <string name="cd_back">Назад</string>
++    <string name="cd_open">Відкрити файл</string>
++    <string name="cd_undo">Скасувати</string>
++    <string name="cd_redo">Повторити</string>
++    <string name="cd_original">Оригінал</string>
++    <string name="cd_split">Шторка До/Після</string>
++    <string name="cd_histogram">Гістограма</string>
++    <string name="cd_info">Інформація EXIF</string>
++    <string name="cd_export">Експорт</string>
++    <string name="cd_settings">Налаштування</string>
++    <string name="cd_copy">Копіювати налаштування</string>
++    <string name="cd_paste">Вставити налаштування</string>
++    <string name="cd_rotate">Повернути на 90°</string>
++    <string name="action_reset">Скинути</string>
++    <string name="empty_title">Відкрийте RAW або фото</string>
++    <string name="empty_subtitle">Підтримка CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG, HEIF.\nНедеструктивне проявлення на OpenGL ES 3.0.</string>
++    <string name="action_pick_file">Вибрати файл</string>
++    <string name="badge_raw_16bit">16-BIT RAW</string>
++    <string name="badge_original">ОРИГІНАЛ</string>
++    <string name="status_loading_raw">Декодування RAW…</string>
++    <string name="status_exporting">Експорт повного кадру…</string>
++    <string name="tab_light">Світло</string>
++    <string name="tab_color">Колір</string>
++    <string name="tab_hsl">HSL</string>
++    <string name="tab_detail">Деталі</string>
++    <string name="tab_presets">LUT / Пресети</string>
++    <string name="slider_exposure">Експозиція (EV)</string>
++    <string name="slider_contrast">Контраст</string>
++    <string name="slider_highlights">Світлі ділянки</string>
++    <string name="slider_shadows">Тіні</string>
++    <string name="slider_whites">Білі</string>
++    <string name="slider_blacks">Чорні</string>
++    <string name="slider_temperature">Температура</string>
++    <string name="slider_tint">Відтінок</string>
++    <string name="slider_vibrance">Барвистість</string>
++    <string name="slider_saturation">Насиченість</string>
++    <string name="hsl_red">Червоний</string>
++    <string name="hsl_orange">Помаранч.</string>
++    <string name="hsl_yellow">Жовтий</string>
++    <string name="hsl_green">Зелений</string>
++    <string name="hsl_aqua">Бірюзовий</string>
++    <string name="hsl_blue">Синій</string>
++    <string name="hsl_purple">Фіолет.</string>
++    <string name="hsl_magenta">Пурпур.</string>
++    <string name="slider_hsl_hue">Відтінок (Hue)</string>
++    <string name="slider_hsl_saturation">Насиченість</string>
++    <string name="slider_hsl_luminance">Яскравість</string>
++    <string name="slider_clarity">Чіткість</string>
++    <string name="slider_sharpen">Різкість</string>
++    <string name="slider_vignette">Віньєтка</string>
++    <string name="slider_grain">Зерно плівки</string>
++    <string name="slider_horizon">Горизонт (°)</string>
++    <string name="preset_reset">Оригінал</string>
++    <string name="preset_landscape">Пейзаж Pro</string>
++    <string name="preset_teal_orange">Кіно T&amp;O</string>
++    <string name="preset_golden_hour">Теплий захід</string>
++    <string name="preset_moody_film">Плівка 400</string>
++    <string name="preset_bw_dramatic">Ч/Б Драма</string>
++    <string name="action_load_lut">Завантажити .cube 3D LUT</string>
++    <string name="action_clear_lut">Прибрати LUT</string>
++    <string name="slider_lut_intensity">Інтенсивність LUT</string>
++    <string name="dialog_info_title">Інформація про кадр</string>
++    <string name="exif_label_file">Файл</string>
++    <string name="exif_label_format">Формат</string>
++    <string name="exif_label_camera">Камера</string>
++    <string name="exif_label_exposure">Параметри</string>
++    <string name="exif_label_engine">Рушій LibRaw</string>
++    <string name="dialog_close">Закрити</string>
++    <string name="dialog_export_title">Експорт зображення</string>
++    <string name="dialog_export_message">Рендеринг виконується на GPU (FBO) у повній роздільній здатності та зберігається в Pictures/RawLoom.</string>
++    <string name="dialog_export_jpeg">JPEG 95%</string>
++    <string name="dialog_export_png">PNG (без втрат)</string>
++    <string name="dialog_cancel">Скасувати</string>
++    <string name="settings_title">Налаштування</string>
++    <string name="settings_section_editor">РЕДАКТОР</string>
++    <string name="settings_section_info">ІНФОРМАЦІЯ</string>
++    <string name="settings_histogram_default">Показувати гістограму за замовчуванням</string>
++    <string name="settings_histogram_desc">Відображати живу RGB-гістограму поверх кадру</string>
++    <string name="settings_about_title">Про додаток</string>
++    <string name="settings_about_subtitle">Версія, LibRaw і розробник</string>
++    <string name="about_title">Про додаток</string>
++    <string name="about_description">RawLoom — мобільна фотолабораторія для недеструктивного проявлення камерних RAW (CR3, CR2, NEF, ARW, RAF, DNG) і зображень на OpenGL ES 3.0.</string>
++    <string name="about_section_authors">РОЗРОБНИК</string>
++    <string name="about_version_fmt">Версія %1$s</string>
++    <string name="about_libraw_fmt">LibRaw: %1$s</string>
++</resources>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index ac96acb..2455ef5 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -1,123 +1,100 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<!-- Локализованные строки интерфейса Rawloom -->
++<!-- Локализованные строки интерфейса RawLoom (английский по умолчанию) -->
+ <resources>
+-    <string name="app_name" translatable="false">Rawloom</string>
+-    <string name="app_tagline" translatable="false">RAW-проявка и цветокоррекция</string>
++    <string name="app_name" translatable="false">RawLoom</string>
+     <string name="developer_name" translatable="false">DEVALEXBYTE</string>
+     <string name="developer_full_name" translatable="false">OLEKSANDR PONOMARENKO</string>
+     <string name="developer_email" translatable="false">devalexbyte@gmail.com</string>
+ 
+-    <!-- Google Mobile Ads IDs -->
++    <!-- Google AdMob IDs (по умолчанию официальные тестовые; замените на боевые перед публикацией) -->
+     <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+     <string name="admob_banner_id" translatable="false">ca-app-pub-3940256099942544/6300978111</string>
+     <string name="admob_interstitial_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+ 
+-    <!-- Тулбар и быстрые действия -->
+-    <string name="cd_back">Назад</string>
+-    <string name="cd_open">Открыть файл</string>
+-    <string name="cd_undo">Отменить</string>
+-    <string name="cd_redo">Повторить</string>
+-    <string name="cd_original">Оригинал</string>
+-    <string name="cd_split">Шторка До/После</string>
+-    <string name="cd_histogram">Гистограмма</string>
+-    <string name="cd_info">Информация EXIF</string>
+-    <string name="cd_export">Экспорт</string>
+-    <string name="cd_settings">Настройки</string>
+-    <string name="cd_copy">Копировать настройки</string>
+-    <string name="cd_paste">Вставить настройки</string>
+-    <string name="cd_rotate">Повернуть на 90°</string>
+-    <string name="action_reset">Сброс</string>
+-
+-    <!-- Пустое состояние и бейджи -->
+-    <string name="empty_title">Откройте RAW или фото</string>
+-    <string name="empty_subtitle">Поддержка CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG, HEIF.\nНедеструктивная проявка на OpenGL ES 3.0.</string>
+-    <string name="action_pick_file">Выбрать файл</string>
++    <string name="app_tagline">RAW development &amp; color grading</string>
++    <string name="cd_back">Back</string>
++    <string name="cd_open">Open file</string>
++    <string name="cd_undo">Undo</string>
++    <string name="cd_redo">Redo</string>
++    <string name="cd_original">Original</string>
++    <string name="cd_split">Before / After split</string>
++    <string name="cd_histogram">Histogram</string>
++    <string name="cd_info">EXIF info</string>
++    <string name="cd_export">Export</string>
++    <string name="cd_settings">Settings</string>
++    <string name="cd_copy">Copy adjustments</string>
++    <string name="cd_paste">Paste adjustments</string>
++    <string name="cd_rotate">Rotate 90°</string>
++    <string name="action_reset">Reset</string>
++    <string name="empty_title">Open a RAW or photo</string>
++    <string name="empty_subtitle">Supports CR3, CR2, NEF, ARW, RAF, DNG, JPEG, PNG, HEIF.\nNon-destructive OpenGL ES 3.0 development.</string>
++    <string name="action_pick_file">Choose file</string>
+     <string name="badge_raw_16bit">16-BIT RAW</string>
+-    <string name="badge_original">ОРИГИНАЛ</string>
+-    <string name="status_loading_raw">Декодирование RAW…</string>
+-    <string name="status_exporting">Экспорт полного кадра…</string>
+-
+-    <!-- Вкладки -->
+-    <string name="tab_light">Свет</string>
+-    <string name="tab_color">Цвет</string>
++    <string name="badge_original">ORIGINAL</string>
++    <string name="status_loading_raw">Decoding RAW…</string>
++    <string name="status_exporting">Exporting full-resolution frame…</string>
++    <string name="tab_light">Light</string>
++    <string name="tab_color">Color</string>
+     <string name="tab_hsl">HSL</string>
+-    <string name="tab_detail">Детали</string>
+-    <string name="tab_presets">LUT / Пресеты</string>
+-
+-    <!-- Ползунки: Свет -->
+-    <string name="slider_exposure">Экспозиция (EV)</string>
+-    <string name="slider_contrast">Контраст</string>
+-    <string name="slider_highlights">Света (Highlights)</string>
+-    <string name="slider_shadows">Тени (Shadows)</string>
+-    <string name="slider_whites">Белые</string>
+-    <string name="slider_blacks">Чёрные</string>
+-
+-    <!-- Ползунки: Цвет -->
+-    <string name="slider_temperature">Температура</string>
+-    <string name="slider_tint">Оттенок (Tint)</string>
+-    <string name="slider_vibrance">Красочность (Vibrance)</string>
+-    <string name="slider_saturation">Насыщенность</string>
+-
+-    <!-- Ползунки и свотчи: HSL -->
+-    <string name="hsl_red">Красный</string>
+-    <string name="hsl_orange">Оранжевый</string>
+-    <string name="hsl_yellow">Жёлтый</string>
+-    <string name="hsl_green">Зелёный</string>
+-    <string name="hsl_aqua">Бирюзовый</string>
+-    <string name="hsl_blue">Синий</string>
+-    <string name="hsl_purple">Фиолет.</string>
+-    <string name="hsl_magenta">Пурпур.</string>
+-    <string name="slider_hsl_hue">Оттенок (Hue)</string>
+-    <string name="slider_hsl_saturation">Насыщенность</string>
+-    <string name="slider_hsl_luminance">Яркость</string>
+-
+-    <!-- Ползунки: Детали -->
+-    <string name="slider_clarity">Чёткость (Clarity)</string>
+-    <string name="slider_sharpen">Резкость (Sharpen)</string>
+-    <string name="slider_vignette">Виньетка</string>
+-    <string name="slider_grain">Зерно плёнки</string>
+-    <string name="slider_horizon">Горизонт (°)</string>
+-
+-    <!-- Пресеты и LUT -->
+-    <string name="preset_reset">Оригинал</string>
+-    <string name="preset_landscape">Пейзаж Pro</string>
+-    <string name="preset_teal_orange">Кино T&amp;O</string>
+-    <string name="preset_golden_hour">Тёплый закат</string>
+-    <string name="preset_moody_film">Плёнка 400</string>
+-    <string name="preset_bw_dramatic">Ч/Б Драма</string>
+-    <string name="action_load_lut">Загрузить .cube 3D LUT</string>
+-    <string name="action_clear_lut">Убрать LUT</string>
+-    <string name="slider_lut_intensity">Интенсивность LUT</string>
+-
+-    <!-- Диалог EXIF -->
+-    <string name="dialog_info_title">Информация о кадре</string>
+-    <string name="exif_label_file">Файл</string>
+-    <string name="exif_label_format">Формат</string>
+-    <string name="exif_label_camera">Камера</string>
+-    <string name="exif_label_exposure">Параметры</string>
+-    <string name="exif_label_engine">Движок LibRaw</string>
+-    <string name="dialog_close">Закрыть</string>
+-
+-    <!-- Диалог Экспорта -->
+-    <string name="dialog_export_title">Экспорт изображения</string>
+-    <string name="dialog_export_message">Рендеринг выполняется на GPU (FBO) в полном разрешении и сохраняется в папку Pictures/Rawloom.</string>
++    <string name="tab_detail">Detail</string>
++    <string name="tab_presets">LUT / Presets</string>
++    <string name="slider_exposure">Exposure (EV)</string>
++    <string name="slider_contrast">Contrast</string>
++    <string name="slider_highlights">Highlights</string>
++    <string name="slider_shadows">Shadows</string>
++    <string name="slider_whites">Whites</string>
++    <string name="slider_blacks">Blacks</string>
++    <string name="slider_temperature">Temperature</string>
++    <string name="slider_tint">Tint</string>
++    <string name="slider_vibrance">Vibrance</string>
++    <string name="slider_saturation">Saturation</string>
++    <string name="hsl_red">Red</string>
++    <string name="hsl_orange">Orange</string>
++    <string name="hsl_yellow">Yellow</string>
++    <string name="hsl_green">Green</string>
++    <string name="hsl_aqua">Aqua</string>
++    <string name="hsl_blue">Blue</string>
++    <string name="hsl_purple">Purple</string>
++    <string name="hsl_magenta">Magenta</string>
++    <string name="slider_hsl_hue">Hue</string>
++    <string name="slider_hsl_saturation">Saturation</string>
++    <string name="slider_hsl_luminance">Luminance</string>
++    <string name="slider_clarity">Clarity</string>
++    <string name="slider_sharpen">Sharpen</string>
++    <string name="slider_vignette">Vignette</string>
++    <string name="slider_grain">Film Grain</string>
++    <string name="slider_horizon">Horizon (°)</string>
++    <string name="preset_reset">Original</string>
++    <string name="preset_landscape">Landscape Pro</string>
++    <string name="preset_teal_orange">Cinema T&amp;O</string>
++    <string name="preset_golden_hour">Warm Sunset</string>
++    <string name="preset_moody_film">Film 400</string>
++    <string name="preset_bw_dramatic">B&amp;W Drama</string>
++    <string name="action_load_lut">Load .cube 3D LUT</string>
++    <string name="action_clear_lut">Clear LUT</string>
++    <string name="slider_lut_intensity">LUT Intensity</string>
++    <string name="dialog_info_title">Photo Information</string>
++    <string name="exif_label_file">File</string>
++    <string name="exif_label_format">Format</string>
++    <string name="exif_label_camera">Camera</string>
++    <string name="exif_label_exposure">Exposure</string>
++    <string name="exif_label_engine">LibRaw Engine</string>
++    <string name="dialog_close">Close</string>
++    <string name="dialog_export_title">Export Image</string>
++    <string name="dialog_export_message">Rendered on GPU (FBO) at full resolution and saved to Pictures/RawLoom.</string>
+     <string name="dialog_export_jpeg">JPEG 95%</string>
+-    <string name="dialog_export_png">PNG (без потерь)</string>
+-    <string name="dialog_cancel">Отмена</string>
+-
+-    <!-- Экран Настроек -->
+-    <string name="settings_title">Настройки</string>
+-    <string name="settings_section_editor">РЕДАКТОР</string>
+-    <string name="settings_section_info">ИНФОРМАЦИЯ</string>
+-    <string name="settings_histogram_default">Показывать гистограмму по умолчанию</string>
+-    <string name="settings_histogram_desc">Отображать живую RGB-гистограмму поверх кадра</string>
+-    <string name="settings_about_title">О приложении</string>
+-    <string name="settings_about_subtitle">Версия, LibRaw и разработчик</string>
+-
+-    <!-- Экран О приложении -->
+-    <string name="about_title">О приложении</string>
+-    <string name="about_description">Rawloom — мобильная фотолаборатория для недеструктивной проявки камерных RAW (CR3, CR2, NEF, ARW, RAF, DNG) и изображений на OpenGL ES 3.0.</string>
+-    <string name="about_section_authors">РАЗРАБОТЧИК</string>
+-    <string name="about_version_fmt">Версия %1$s</string>
++    <string name="dialog_export_png">PNG (Lossless)</string>
++    <string name="dialog_cancel">Cancel</string>
++    <string name="settings_title">Settings</string>
++    <string name="settings_section_editor">EDITOR</string>
++    <string name="settings_section_info">INFORMATION</string>
++    <string name="settings_histogram_default">Show histogram by default</string>
++    <string name="settings_histogram_desc">Display a live RGB histogram overlay on the image</string>
++    <string name="settings_about_title">About</string>
++    <string name="settings_about_subtitle">Version, LibRaw and developer</string>
++    <string name="about_title">About</string>
++    <string name="about_description">RawLoom is a mobile photo lab for non-destructive development of camera RAW (CR3, CR2, NEF, ARW, RAF, DNG) and standard images powered by OpenGL ES 3.0.</string>
++    <string name="about_section_authors">DEVELOPER</string>
++    <string name="about_version_fmt">Version %1$s</string>
+     <string name="about_libraw_fmt">LibRaw: %1$s</string>
+ </resources>
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index ce479f0..7153849 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -21,5 +21,5 @@ dependencyResolutionManagement {
+     }
+ }
+ 
+-rootProject.name = "Rawloom"
++rootProject.name = "RawLoom"
+ include(":app")
